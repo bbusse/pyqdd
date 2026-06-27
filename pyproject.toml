@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyqdd"
+version = "0.1.0"
+description = "Query datadog"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Björn Busse" }
+]
+dependencies = [
+  "datadog-api-client>=2.0.0"
+]
+
+[tool.setuptools]
+py-modules = ["_common", "query_metric", "query_incidents", "query_monitor", "subscribe_monitors"]
+
+[project.scripts]
+query-metric = "query_metric:main"
+query-incidents = "query_incidents:main"
+query-monitor = "query_monitor:main"
+subscribe-monitors = "subscribe_monitors:main"
